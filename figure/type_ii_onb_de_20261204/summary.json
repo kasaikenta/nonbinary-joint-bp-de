@@ -1,0 +1,119 @@
+{
+  "rows": [
+    {
+      "m": 1,
+      "q": 2,
+      "exact": "0.025735931288071485359493382737090576429098437386915578046996",
+      "type_ii_available": true
+    },
+    {
+      "m": 2,
+      "q": 4,
+      "evidence": "numerical basin entry and directional stability upper bound",
+      "restricted": [
+        0.0394133749,
+        0.039433375
+      ],
+      "unrestricted": [
+        0.043610579375681705,
+        0.04361557937568171
+      ],
+      "type_ii_available": true
+    },
+    {
+      "m": 3,
+      "q": 8,
+      "evidence": "numerical basin entry and directional stability upper bound",
+      "restricted": [
+        0.0594982235,
+        0.0595182236
+      ],
+      "unrestricted": [
+        0.06907192191673266,
+        0.06907692191673265
+      ],
+      "type_ii_available": true
+    },
+    {
+      "m": 4,
+      "q": 16,
+      "type_ii_available": false,
+      "restricted": null,
+      "unrestricted": [
+        0.0910625,
+        0.09121875
+      ],
+      "evidence": "type-II basis does not exist"
+    },
+    {
+      "m": 5,
+      "q": 32,
+      "evidence": "observed numerical transition range",
+      "population": 30000,
+      "iterations": 1200,
+      "restricted": [
+        0.089,
+        0.08925
+      ],
+      "unrestricted": [
+        0.09540625,
+        0.09571875
+      ],
+      "type_ii_available": true
+    },
+    {
+      "m": 6,
+      "q": 64,
+      "evidence": "observed numerical transition range",
+      "population": 30000,
+      "iterations": 800,
+      "restricted": [
+        0.0915,
+        0.09175
+      ],
+      "unrestricted": [
+        0.0970625,
+        0.09721875
+      ],
+      "type_ii_available": true
+    },
+    {
+      "m": 7,
+      "q": 128,
+      "type_ii_available": false,
+      "restricted": null,
+      "unrestricted": [
+        0.097125,
+        0.0973125
+      ],
+      "evidence": "type-II basis does not exist"
+    },
+    {
+      "m": 8,
+      "q": 256,
+      "type_ii_available": false,
+      "restricted": null,
+      "unrestricted": [
+        0.09659375,
+        0.09678125
+      ],
+      "evidence": "type-II basis does not exist"
+    },
+    {
+      "m": 9,
+      "q": 512,
+      "evidence": "observed numerical transition range",
+      "population": 30000,
+      "iterations": 600,
+      "restricted": [
+        0.09325,
+        0.0935
+      ],
+      "unrestricted": [
+        0.09575,
+        0.095875
+      ],
+      "type_ii_available": true
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+.venv/
+build/
+src/*/de_engine
+src/*/weighted_shape_de
+src/*/shape_de
+src/*/field_dump

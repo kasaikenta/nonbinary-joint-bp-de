@@ -1,0 +1,176 @@
+Certified local convergence basins for the GF(4) and GF(8) butterfly DE
+=====================================================================
+
+Scope and purpose
+-----------------
+The two components use independent (2,6)-regular Tanner graphs with no
+commutation constraint and independent uniform nonzero edge labels. Joint
+sum-product decoding uses a common polynomial basis and independent physical
+depolarizing errors of probability p. See ../../THEORY.md for the full
+ensemble and its convergence criterion.
+
+When 5 A_e(p)<1, the envelope below admits a positive local basin. The
+rational certificate verifies the basin at each selected test point. Entry
+from the channel initialization is estimated by finite-population DE.
+
+1. Bounded, output-law Bhattacharyya statistic
+--------------------------------------------
+Represent each message density by its posterior shape M over GF(q), under
+the actual unconditional channel-output law with a uniform input. The
+directional Bhattacharyya coefficient is
+
+  Z(a)=E[sum_x sqrt(M(x)M(x+a))],     a!=0.
+
+The scalar average is therefore
+
+  b=(1/(q-1)) sum_{a!=0} Z(a)
+   =E[((sum_x sqrt(M(x)))^2-1)/(q-1)].                         (1)
+
+Every sample of the final statistic lies in [0,1]. It is unchanged by
+additive translations of M, so truth-centering and canonicalizing by a
+translation do not change it. The expectation must nevertheless use the
+correct output law; assigning equal weights to arbitrary canonical shapes
+does not suffice. This bounded functional avoids the high-variance estimator
+sqrt(M(a)/M(0)) whose few large values can be lost in finite populations.
+
+The random nonzero labels are observations available to the decoder. After
+averaging over an independent uniform label, every nonzero direction has
+the same coefficient b. Independence of branches remains essential.
+
+2. A valid nonbinary check bound
+--------------------------------
+For two independent additive-group channels W1,W2, the channel of their
+sum satisfies, for a!=0,
+
+  Z_sum(a) <= sum_d Z1(d) Z2(a+d),       Z1(0)=Z2(0)=1.        (2)
+
+To see this, write the sum-channel likelihood as q^{-1} sum_x of the two
+input likelihood products, apply sqrt[(sum A)(sum B)] <= sum sqrt(A B),
+and then sum over outputs. Group symmetry identifies x'-x with d.
+
+Let the individually randomly labelled inputs have all nonzero coefficients
+b. If a partial sum of k inputs has coefficient at most c_k in each
+nonzero direction, reset its zero coefficient to its exact value 1 before
+applying (2) again. This gives
+
+  c_1=b,
+  c_{k+1} <= b+c_k+(q-2)b*c_k.
+
+For the five incoming branches, q>2,
+
+  c <= min(1,D_q(b)),
+  D_q(b)=sum_{j=1}^5 binom(5,j)(q-2)^(j-1)b^j
+        =[(1+(q-2)b)^5-1]/(q-2).                             (3)
+
+The reset to Z(0)=1 makes this tighter than naively retaining all terms of
+a five-fold convolution of the Bhattacharyya vector. No binary BEC check
+formula is imposed on nonbinary messages. Such an imposition is false:
+two independent random rank-one erasures over GF(4) have b=1/3 each and
+output b=7/9, whereas 1-(1-b)^2=5/9.
+
+3. Full butterfly factor bound
+------------------------------
+Let
+
+  B=2 sqrt[p(1-p)/3]+2p/3.
+
+The physical joint-channel overlap for a pair of component displacements
+(a,d) is B^wt(a OR d), since each qubit contributes B whenever either
+component displacement is nonzero and contributes 1 otherwise.
+
+For the two independent opposite-side check observations, the coefficient
+for a nonzero opposite displacement d is at most c^2; for d=0 it is 1. Expanding
+the square root of the latent-opposite-variable sums as in (2) gives
+
+  Z_effective(a) <= B^wt(a) + c^2 sum_{d!=0} B^wt(a OR d).    (4)
+
+The one independent same-side check observation contributes a factor bounded
+by c. Averaging over a!=0 then gives
+
+  b_next <= c[A_e+S_e c^2],                                  (5)
+
+  A_e=[(1+B)^e-1]/(q-1),
+  S_e=[(1+3B)^e-2(1+B)^e+1]/(q-1).
+
+The expression for S_e follows by summing all (a,d), subtracting the a=0
+and d=0 cases, then restoring their intersection. This retains the actual
+X/Z coupling. In particular, the extra uncertainty from the opposite-side
+pair is quadratic in c, not linear.
+
+4. Sufficient basin and algebraic certificate
+---------------------------------------------
+Define the polynomial
+
+  F(b)=A_e D_q(b)+S_e D_q(b)^3.
+
+All its coefficients are nonnegative, and its linear coefficient is
+
+  lambda=5 A_e.
+
+Equation (3) need not be capped when used in F: allowing D_q>1 weakens but
+does not invalidate the upper bound. The polynomial F(b)/b, extended at
+b=0 by lambda, is nondecreasing for b>=0. When lambda<1, choose a positive
+b0 satisfying
+
+  F(b0)/b0 <= gamma=(1+lambda)/2 < 1.                        (6)
+
+For every 0<=b<=b0 the exact SPA recursion then satisfies
+
+  b_next <= gamma*b <= b0.
+
+Induction proves geometric convergence. Symbol-MAP error is at most
+(q-1)b/2, so the physical Pauli reconstruction error also tends to zero.
+
+The companion basin_certificate.py constructs these certificates using
+Fraction throughout. At each exact decimal rational p it upper-bounds the
+square root in B by an integer-square-root construction with 45 decimal
+places. It verifies the square-root inequality exactly, constructs all
+polynomial coefficients as rationals, checks their signs, and verifies (6)
+at an exact dyadic rational endpoint. Since F is coefficientwise increasing
+in B, using an upper B preserves the sufficient conclusion. A separate
+endpoint pair bounds the largest positive basin root allowed by this
+particular envelope. This envelope is a sufficient bound, not an exact DE
+recursion; failure of its inequality says nothing about actual failure.
+
+5. Numerical endpoint values (certificates remain exact rationals)
+-----------------------------------------------------------------
+Values p are exact decimals rounded downward to 20 decimal places from
+the stability cap minus the nominal offset. Running basin_certificate.py
+writes the complete rational values for these illustrative offsets to
+basin_certificate.json alongside the script.
+
+ q   nominal cap-p    certified b0             certified gamma
+ 4      1e-3          1.70480005949e-3         0.993127646859
+ 4      1e-4          1.71059875029e-4         0.999315218590
+ 4      1e-5          1.71121108048e-5         0.999931546127
+ 4      1e-6          1.71127263881e-6         0.999993154855
+ 8      1e-3          4.23389196181e-4         0.994943831688
+ 8      1e-4          4.21014299873e-5         0.999495026281
+ 8      1e-5          4.20778516173e-6         0.999949509011
+ 8      1e-6          4.20754954703e-7         0.999994950965
+
+The separate test points used in the plotted benchmark are reproduced by
+calling certificate(e,p) with p equal to the exact decimal in the table
+below. The weighted numerical runs compare their statistic with b0/10.
+
+ q       p                      certified b0 (rounded)    gamma (rounded)
+ 4       0.043610579375681705    8.55622636125e-6          0.999965773737
+ 8       0.06907192191673266     2.10382713044e-6          0.999974754683
+
+See ../../verify.py and ../../figure/type_ii_onb_de_20261204/summary.json
+for how the test points match the archived histories.
+
+6. How to report this together with numerical DE
+------------------------------------------------
+An exact density with b<=b0 has a rigorous continuation to zero. A numerical
+shape population reaching b0 supplies numerical evidence of basin entry.
+Neither independent seeds nor usual confidence intervals by themselves
+control propagation bias from resampling and shared ancestry. Report
+population-size, weighting/stratification, and iteration sensitivity with
+the numerical estimate; do not relabel its p value a rigorous threshold
+lower bound without a separately validated density approximation bound.
+
+The local necessary stability cap and this sufficient local basin answer
+different questions. The former limits any threshold claim; the latter
+provides an appropriate stopping criterion for an accurately propagated
+subcritical density before tail extinction becomes an issue.

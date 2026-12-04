@@ -1,0 +1,109 @@
+{
+  "schema": "exact-rational-bernstein-certificate-v1",
+  "c_definition": "c(b)=1-(1-b)^5",
+  "G_definition": "G(b)=5*b-c(b)-c(b)^3",
+  "Q_definition": "G(b)/b^2 with continuous extension at b=0",
+  "G_power_coefficients": [
+    "0",
+    "0",
+    "10",
+    "-135",
+    "755",
+    "-2251",
+    "4375",
+    "-6075",
+    "6300",
+    "-4975",
+    "3000",
+    "-1365",
+    "455",
+    "-105",
+    "15",
+    "-1"
+  ],
+  "Q_power_coefficients": [
+    "10",
+    "-135",
+    "755",
+    "-2251",
+    "4375",
+    "-6075",
+    "6300",
+    "-4975",
+    "3000",
+    "-1365",
+    "455",
+    "-105",
+    "15",
+    "-1"
+  ],
+  "degree_Q": 13,
+  "intervals": [
+    {
+      "interval": [
+        "0",
+        "1/2"
+      ],
+      "bernstein_coefficients": [
+        "10",
+        "125/26",
+        "635/312",
+        "123/176",
+        "41/208",
+        "2245/13728",
+        "265/704",
+        "11885/16896",
+        "29303/27456",
+        "8023/5632",
+        "513215/292864",
+        "325945/159744",
+        "121695/53248",
+        "20385/8192"
+      ],
+      "minimum_coefficient": "2245/13728"
+    },
+    {
+      "interval": [
+        "1/2",
+        "1"
+      ],
+      "bernstein_coefficients": [
+        "20385/8192",
+        "71655/26624",
+        "455635/159744",
+        "217605/73216",
+        "223739/73216",
+        "341513/109824",
+        "53039/16896",
+        "345887/109824",
+        "1107/352",
+        "7159/2288",
+        "7103/2288",
+        "959/312",
+        "79/26",
+        "3"
+      ],
+      "minimum_coefficient": "20385/8192"
+    }
+  ],
+  "global_Q_lower_bound": "2245/13728",
+  "inequality": "5*b-c(b)-c(b)^3 >= (2245/13728)*b^2 for 0<=b<=1",
+  "construction": "Exact rational power-to-Bernstein conversion on two affine intervals",
+  "verification": [
+    "Independent Bernstein basis expansion into power coefficients",
+    "Independent de Casteljau half subdivision from the full-interval Bernstein coefficients",
+    "Strict positivity of every rational Bernstein coefficient and complete interval coverage"
+  ],
+  "analytical_application": {
+    "channel_overlap": "B(p)=2*sqrt((1-p)*p/3)+2*p/3",
+    "butterfly_bound": "b_next <= B(p)*c_x*(1+c_z^2)",
+    "symmetric_ensemble": "c_x=c_z=c <= c(b)",
+    "global_recursion": "b_next <= 5*B(p)*b - (2245/13728)*B(p)*b^2",
+    "below_cap": "If 5*B(p)<1, convergence follows by geometric contraction.",
+    "at_cap": "If 5*B(p)=1, b_next <= b - (449/13728)*b^2. A nonnegative sequence with this recursion converges to zero.",
+    "exact_binary_threshold": "p_star=(9-6*sqrt(2))/20, the smaller root of 400*p^2-360*p+9=0 satisfying 5*B(p)=1.",
+    "threshold_claim_scope": "Combined with the separate necessary local-stability theorem, this proves the e=1 threshold equals the unique root of 5*B(p)=1. It does not extend to e>=2."
+  },
+  "exact_verification_passed": true,
+  "generator_sha256": "b7291d8ec1ae5c5b4bd3ccdb0741fb0fc8d3559c9f146e6aa075a75bedc2da64"
+}

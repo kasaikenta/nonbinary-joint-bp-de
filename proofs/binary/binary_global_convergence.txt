@@ -1,0 +1,156 @@
+Exact binary butterfly threshold from a global Bhattacharyya contraction
+=======================================================================
+
+Consider e=1, two independent (2,6)-regular component Tanner graphs with
+no commutation constraint, a physical depolarizing channel, and joint
+sum-product decoding. The argument below proves convergence from the
+channel initialization up to and including the binary stability boundary.
+See ../../THEORY.md for the ensemble and the root APP convergence criterion.
+
+1. Definitions and initialization
+---------------------------------
+For a binary-input memoryless symmetric (BMS) channel W define
+
+  Z(W)=sum_y sqrt[W(y|0)W(y|1)].
+
+Let b_t be this coefficient for a variable-to-check density at iteration t,
+and c_t its check-to-variable coefficient. The two component distributions
+are identical by X/Z exchange symmetry. Their computation-tree branches
+are independent. The initial component channel is BSC(r), r=2p/3, so
+
+  b_0=2 sqrt[r(1-r)] <= 1.
+
+An additive channel/coset representation justifies using BMS channels even
+though the numerical decoder uses syndrome inference and true-error-
+centered messages. Local channel likelihoods and all subtree observations
+are conditionally independent in the usual computation-tree formulation.
+
+2. Binary check-node inequality
+-------------------------------
+Under the unconditional channel output distribution, put
+D=|P(U=0|Y)-P(U=1|Y)|=|tanh(L/2)|. Then
+
+  Z(W)=E sqrt(1-D^2).
+
+At a binary parity check, the posterior difference is the product of the
+incoming differences. For two inputs set u=sqrt(1-D_1^2) and
+v=sqrt(1-D_2^2). For u,v in [0,1],
+
+  sqrt(u^2+v^2-u^2 v^2) <= u+v-uv,
+
+because the difference of the squared right and left sides is
+2uv(1-u)(1-v)>=0. Independence therefore gives
+
+  Z(check(W_1,W_2)) <= Z(W_1)+Z(W_2)-Z(W_1)Z(W_2).
+
+Iterating for L-1=5 iid inputs yields the exact inequality
+
+  c_t <= g(b_t),     g(b)=1-(1-b)^5.                              (1)
+
+This is a bound for arbitrary BMS input densities, not a replacement of
+their likelihood laws by erasure messages.
+
+3. Butterfly factor inequality
+-------------------------------
+Write a=1-p and d=p/3 for the physical Pauli probabilities, and
+
+  B(p)=2 sqrt(ad)+2d.
+
+The joint additive physical channel is
+
+  W(y_x,y_z | u,v)=psi(y_x XOR u,y_z XOR v).
+
+Let C_1(t_1|v),C_2(t_2|v) be the two opposite-component check channels. After
+integrating the latent uniformly distributed opposite input V, the channel
+seen by the target component is
+
+  W_eff(y_x,y_z,t_1,t_2 | u)
+    = (1/2) sum_{v=0,1} W(y_x,y_z|u,v)
+                        C_1(t_1|v) C_2(t_2|v).                  (2)
+
+Use sqrt[(sum_v A_v)(sum_w B_w)] <= sum_{v,w} sqrt(A_v B_w).
+The two terms with v=w contribute B(p), after the factor1/2 and summing
+over outputs. The two terms with v!=w contribute
+B(p) Z(C_1)Z(C_2). The same B(p) appears because both Pauli displacements
+(1,0) and (1,1) have overlap 2 sqrt(ad)+2d under depolarizing noise.
+Consequently
+
+  Z(W_eff) <= B(p)[1+Z(C_1)Z(C_2)].                              (3)
+
+The one remaining same-component check channel is independent given the
+target bit. Bhattacharyya coefficients multiply when independent channel
+observations are combined at a variable. Hence, under the symmetric DE,
+
+  b_{t+1} <= B(p) c_t (1+c_t^2)
+          <= B(p) g(b_t)[1+g(b_t)^2].                           (4)
+
+All inequalities hold for the actual SPA densities. No scalar-error
+approximation or finite-population estimate is used in (1)-(4).
+
+4. Exact polynomial inequality on the whole interval
+-----------------------------------------------------
+For every 0<=b<=1,
+
+  5b-g(b)-g(b)^3 = b^2 Q(b),                                    (5)
+
+where, in ascending powers of b, the coefficients of Q are
+
+  [10,-135,755,-2251,4375,-6075,6300,-4975,
+   3000,-1365,455,-105,15,-1].
+
+Q is strictly positive on [0,1]. An exact rational certificate is obtained
+by representing this degree13 polynomial in Bernstein form and subdividing
+once at1/2. Every Bernstein coefficient is strictly positive on both
+subintervals. Their minimum is2245/13728 on[0,1/2] and20385/8192 on[1/2,1].
+Since Bernstein basis functions are nonnegative and sum to1,
+
+  Q(b) >= m=2245/13728 > 0   for all b in[0,1].                  (6)
+
+The companion independent validation records the exact rational coefficient
+calculation in binary_contraction_certificate.py and its companion JSON. It
+independently checks affine power-to-Bernstein conversion, inverse expansion,
+and de Casteljau subdivision. This is a finite algebraic positivity
+certificate, not a grid sample or floating-point minimization.
+
+5. Global convergence, including the boundary
+----------------------------------------------
+If B(p)<1/5, (4)-(5) immediately give
+
+  b_{t+1} <= 5B(p)b_t,
+
+so b_t converges geometrically to0 from every initialization in[0,1].
+At the boundary B(p)=1/5, (4)-(6) give
+
+  b_{t+1} <= b_t - (m/5)b_t^2
+          = b_t - (449/13728)b_t^2.
+
+This nonnegative sequence decreases, and any positive limiting value would
+contradict the displayed strict quadratic decrease. Therefore b_t also
+converges to0 at equality, although geometric decay is no longer obtained
+from this argument.
+
+For a BMS channel, bit-MAP error is at most Z(W)/2. Thus both component
+errors tend to0; the physical Pauli error probability also tends to0 by
+the union bound. This proves convergence of the exact infinite-population
+computation-tree DE from the channel initialization.
+
+6. Matching necessary condition and exact threshold
+----------------------------------------------------
+The genie-aided nonbinary/BMS stability argument in
+erasure_stability_derivation.txt specializes at e=1 to the necessary
+condition 5B(p)<=1. For 5B(p)>1 the original joint decoder cannot converge
+to zero. Combined with the global proof above, the exact threshold is
+
+  p_DE(e=1) = solution of B(p)=1/5
+            = (9-6 sqrt(2))/20
+            = 0.0257359312880715...
+            = 2.57359312880715... percent.
+
+The symbolic expression follows from
+(3/8)[1+1/5-sqrt(1+2/5-3/25)]. This is an analytic threshold, not the
+location where a finite population first satisfies a numerical stopping
+criterion. Apparent convergence above it cannot modify this value.
+
+For e=2,3, the finite-population lower endpoints use numerical entry into
+certified local basins. See ../all_nonzero/local_basin_derivation.txt and
+../type_ii/STABILITY.md for their respective bounds.

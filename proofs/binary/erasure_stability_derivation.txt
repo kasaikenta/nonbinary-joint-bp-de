@@ -1,0 +1,245 @@
+Zero-error expansion: erasure surrogate and necessary SPA stability condition
+===========================================================================
+
+Ensemble
+--------
+q=2^e, e=1,...,9; independent nonzero uniform GF(q) coefficients; independent
+(J,L)=(2,6) component Tanner graphs joined by the physical depolarizing prior.
+Both components use the declared common polynomial-basis bit coordinates.
+The decoder is exact sum-product. All messages below are centered on their
+true symbols, so the perfect message is delta_0.
+
+The expansion variable is the residual-message uncertainty near the perfect
+fixed point. The physical probability p is held fixed in this expansion.
+
+The necessary stability bound applies to all nine degrees. The global
+argument in binary_global_convergence.txt also proves convergence at the
+boundary for e=1. See ../../THEORY.md for the benchmark error observable,
+the supporting-tree comparison, and the operational numerical criteria.
+
+1. Literal rank-one erasure perturbation
+---------------------------------------
+For a nonzero binary vector / field element a, let E_a be the message uniform
+on {0,a}. Let eta_a be the small probability of this rank-one ambiguity, and
+eta=sum_{a!=0} eta_a. The remaining probability 1-eta is delta_0. These are
+genuine erasure messages: the posterior is uniform on a linear subspace.
+
+At a degree-six check, precisely one of the five incoming branches is
+uncertain with probability first order in eta. Its direction is multiplied
+by a uniform nonzero coefficient ratio. Every fixed nonzero direction is
+therefore sent to every nonzero output direction with probability 1/(q-1).
+Two or more uncertain inputs contribute only terms of order eta^2. Hence
+
+  eta_check,a = [5/(q-1)] sum_{b!=0} eta_b + O(eta^2).                 (1)
+
+For an outgoing X variable message there is one same-side check input and
+two opposite-side check inputs. A perfect opposite-side message times any
+valid incoming message remains perfect. Thus both opposite-side inputs must
+be uncertain before the opposite-side product can be uncertain: this has
+probability O(eta_Z^2). In fact their intersection may still be {0}; only the
+order bound is needed. Consequently the opposite component is known at
+first order, and X/Z cross-coupling has no linear term. This follows from
+independent computation-tree branches, not from discarding the channel's
+X/Z correlation.
+
+For a literal iid physical-bit erasure channel of erasure probability beta,
+the ambiguity {0,a} survives the local channel exactly when every bit in
+supp(a) is erased. Its survival probability is beta^wt(a). Therefore
+
+  eta'_a = [5 beta^wt(a)/(q-1)] sum_{b!=0} eta_b + O(||eta||^2).      (2)
+
+The Jacobian is the nonnegative rank-one matrix
+
+  K_ab(beta) = 5 beta^wt(a)/(q-1),  a,b != 0.
+
+Its only nonzero eigenvalue is
+
+  rho(K) = [5/(q-1)] sum_{a!=0} beta^wt(a)
+         = 5 [(1+beta)^e - 1]/(2^e-1).                            (3)
+
+The last equality uses the binary weight enumerator of all nonzero e-bit
+vectors. The two-component Jacobian has diagonal blocks K and zero
+off-diagonal blocks, so its spectral radius is still rho(K), not 2 rho(K).
+
+For this erasure perturbation, rho>1 rules out local attraction to zero;
+rho<1 gives contraction of the rank-one uncertainty to first order. The
+linear term at rho=1 is neutral and cannot decide convergence.
+
+2. Why depolarizing SPA is not literally an erasure recursion
+------------------------------------------------------------
+Under depolarizing noise, multiplying E_a by the local channel likelihood
+usually produces a NONUNIFORM posterior on {0,a}. Thus the probability of
+an erasure, a raw bit-error probability, and a Bhattacharyya parameter are
+different quantities. In particular, it would be incorrect to write
+
+  BER_next = rho(K) BER_current + O(BER_current^2)
+
+merely by substituting a depolarizing p into an erasure equation. The full
+SPA density is a distribution of likelihood vectors, and no scalar BER
+closure has been established here.
+
+Nevertheless, the appropriate Bhattacharyya moment has exactly the channel
+factor that appears in the nonbinary stability theorem. The following
+calculation explains the correct substitution.
+
+3. Effective channel when the opposite component is known
+---------------------------------------------------------
+For one physical qubit, write
+
+  psi(0,0)=1-p; psi(1,0)=psi(0,1)=psi(1,1)=p/3.
+
+Let U be a uniformly random binary input. Define a channel with output
+(Y,Z) by
+
+  W(y,z | u) = psi(y XOR u,z).                                     (4)
+
+This is a binary-input memoryless symmetric (BMS) channel: flipping U
+permutes the first output bit Y and leaves Z unchanged. It is exactly the
+coset/dither representation of inference about X when the opposite error Z
+is known. Equivalently, conditional on Z=0 its crossover probability is
+p/(3-2p); conditional on Z=1 it is 1/2. The flag Z is visible to the decoder.
+These branches occur with probabilities 1-2p/3 and 2p/3, respectively.
+
+The Bhattacharyya coefficient of (4) is
+
+  B(p) = sum_{y,z} sqrt[W(y,z|0) W(y,z|1)]
+       = 2 sqrt[(1-p)p/3] + 2p/3.                                 (5)
+
+For a q-symbol displacement a, the channel is the product of e such bit
+channels. The coefficient between inputs 0 and a is therefore
+
+  b(a;p) = B(p)^wt(a).                                            (6)
+
+The iid uniform nonzero GF coefficients mix all nonzero differences
+uniformly, so the averaged coefficient is
+
+  B_e(p) = [(1+B(p))^e - 1]/(2^e-1).                             (7)
+
+4. Moment calculation for the rare-uncertainty expansion
+--------------------------------------------------------
+For a centered likelihood vector M define a directional moment
+
+  z_a = E[ sqrt(M(a)/M(0)) ],  a != 0,
+
+with the expectation over the true-centered channel/message law. For valid
+messages the true value is not excluded. These are Bhattacharyya moments of
+the corresponding symmetric channel; they are not posterior error masses.
+
+If all opposite-side check messages are perfect, a same-side incoming
+message C is multiplied by the conditional channel likelihood. Given the
+true local pair (A,B), the outgoing likelihood ratio satisfies EXACTLY
+
+  M'(a)/M'(0)
+   = [C(a)/C(0)] [Psi_e(A XOR a,B)/Psi_e(A,B)].                    (8)
+
+The local true pair is independent of the incoming check subtree, and is
+distributed as Psi_e. Taking square-root moments in (8) gives
+
+  z'_a = b(a;p) z_check,a.                                        (9)
+
+For a perturbation mixture with rare nonperfect messages, the single-bad-
+branch check term is linear and uniformly mixes the direction index, while
+two-bad-branch terms are higher order. Equations (1) and (9) therefore yield
+the first-order Bhattacharyya operator
+
+  K_ab(p) = 5 b(a;p)/(q-1),
+  rho(K(p)) = 5 [(1+B(p))^e - 1]/(2^e-1).                        (10)
+
+The same matrix is obtained from a Bhattacharyya-matched erasure surrogate
+by taking beta=B(p) in (2). This agreement is about the first-order
+Bhattacharyya operator. It does not identify the full SPA message law with
+that erasure model, nor prove a scalar BER expansion. The rare-mixture
+calculation illustrates the derivative; arbitrary density perturbations
+require the stability theorem, as described next.
+
+5. A necessary condition for the original butterfly decoder
+------------------------------------------------------------
+A direct, rigorous way to transfer the known stability result avoids
+assuming that a classical theorem automatically applies to the coupled
+butterfly recursion:
+
+(i) Give a genie to the X decoder that reveals all true Z components on
+    the computation tree. This is more information than the Z-side parity
+    observations and their BP messages. With the genie, the remaining X
+    inference problem is ordinary nonbinary LDPC sum-product on the BMS
+    bit channel (4), with q-symbols formed from e independent channel uses.
+
+(ii) On the computation tree, BP is exact local inference. Additional
+     observations can only improve Bayes risk. The genie-aided component
+     decoder is therefore at least as good as the original joint butterfly
+     decoder (taking enough tree depth before the iteration limit).
+     If even this genie-aided component cannot converge to zero, the
+     original joint decoder cannot converge to zero.
+
+(iii) Reveal cosets of two-element lines in the genie-aided component.
+      Its remaining checks are binary parities. For the resulting depth-k
+      extrinsic channel, including the labels in its output, the
+      single-erased-leaf comparison gives growth governed by K^k averaged
+      over the path labels. When rho(K)>1, a small BEC(epsilon) upgrades
+      every such channel along a subsequence of depths. At the APP root
+      choose a single-bit direction a. With probability [1-(1-epsilon)^5]^2
+      both independent root check parities are unresolved. The root risk is
+      then P_e(W_a)>0 even with the genie. This proves nonconvergence from
+      channel initialization. See ../../THEORY.md and ../type_ii/STABILITY.md
+      for the block induction and the relation to posterior bit error.
+
+For uniform nonzero labels each entry of the direction transition matrix is
+1/(q-1). The necessary condition for vanishing error is therefore
+
+            5 [(1+B(p))^e - 1]/(2^e-1) <= 1.                     (11)
+
+This agrees with the scalar expression of Rathi and Urbanke, Lemma 4.5,
+Eq. (8), for lambda(x)=x and rho_check(x)=x^5. Strict inequality in
+(11) contracts the displayed first-order operator. Convergence from the
+channel initialization requires a separate sufficient argument.
+
+6. Closed form and how to use it
+-------------------------------
+Define
+
+  b_e = [1+(2^e-1)/5]^(1/e)-1.
+
+On the physical interval 0<=p<=3/4, B(p) is increasing. The boundary is
+
+  p_stab(e) = (3/8) [1+b_e - sqrt(1+2 b_e-3 b_e^2)].              (12)
+
+The following values are analytic stability upper boundaries, not measured
+population-DE thresholds. The e=1 value is also the exact DE threshold by
+the separate global proof referenced above:
+
+ e    q     erasure boundary b_e      depolarizing p_stab
+ 1    2     0.2000000000000000        0.0257359312880715
+ 2    4     0.2649110640673518        0.0436155793756817
+ 3    8     0.3388659001643390        0.0690769219167327
+ 4   16     0.4142135623730951        0.1005158729214097
+ 5   32     0.4841113939020589        0.1347490702926137
+ 6   64     0.5449810302572242        0.1687558847553138
+ 7  128     0.5961962099265343        0.2006417394163367
+ 8  256     0.6387036383320355        0.2295986469589806
+ 9  512     0.6739488702070522        0.2555017194365105
+
+Use these as necessary analytic caps on numerical threshold claims and to
+design the p search range. In addition, source entropy imposes
+h2(p)+p log2(3)<=2/3, i.e. p<=0.10835368982322244. The combined analytic cap
+is the smaller of this value and p_stab(e). Do not declare the cap itself to
+be the measured threshold simply because finite-population simulations
+appear to converge up to it. Finite populations may lose rare unreliable
+messages near an unstable perfect fixed point.
+
+For e=1 only, the separate genuine-SPA inequalities yield global convergence
+for B(p)<=1/5, including equality. Thus
+p_DE=(9-6 sqrt(2))/20=0.0257359312880715... is analytically exact. This does
+not rely on the apparent convergence of finite populations. See
+binary_global_convergence.txt and the independent exact rational certificate
+binary_contraction_certificate.py and binary_contraction_certificate.json
+in this directory. For e=2,3 finite-population basin entry supplies the
+plotted lower test point. The corresponding upper endpoint is the stability cap.
+
+Primary source
+--------------
+V. Rathi and R. Urbanke, Density Evolution, Thresholds and the Stability
+Condition for Non-binary LDPC Codes, arXiv:cs/0511100, Lemma4.5 / Eq.(8).
+https://arxiv.org/abs/cs/0511100
+https://arxiv.org/pdf/cs/0511100
+The adaptation to the depolarizing butterfly through (4)-(11), and the
+explicit erasure-surrogate distinction, are derived in this note.

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite the version of the benchmark used in your work."
+title: "Nonbinary joint BP density evolution on independent (2,6) check graphs"
+authors:
+  - name: "nonbinary-joint-bp-de contributors"
+version: "1.0.0"
+date-released: 2026-12-04
+repository-code: "https://github.com/kasaikenta/nonbinary-joint-bp-de"
+url: "https://github.com/kasaikenta/nonbinary-joint-bp-de/tree/v1.0.0"
+type: software

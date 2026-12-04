@@ -1,0 +1,66 @@
+{
+  "eligible_degrees_m1_through_m9": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    9
+  ],
+  "fields": [
+    {
+      "m": 1,
+      "product_checks": 4,
+      "polynomial": 3,
+      "theta": 1,
+      "check_error": 1.1102230246251565e-16,
+      "variable_error": 1.1102230246251565e-16
+    },
+    {
+      "m": 2,
+      "product_checks": 16,
+      "polynomial": 7,
+      "theta": 2,
+      "check_error": 5.551115123125783e-17,
+      "variable_error": 3.3306690738754696e-16
+    },
+    {
+      "m": 3,
+      "product_checks": 64,
+      "polynomial": 11,
+      "theta": 3,
+      "check_error": 2.7755575615628914e-17,
+      "variable_error": 1.6653345369377348e-16
+    },
+    {
+      "m": 5,
+      "product_checks": 1024,
+      "polynomial": 37,
+      "theta": 3,
+      "check_error": 1.3877787807814457e-17,
+      "variable_error": 2.220446049250313e-16
+    },
+    {
+      "m": 6,
+      "product_checks": 4096,
+      "polynomial": 67,
+      "theta": 41,
+      "check_error": 1.0408340855860843e-17,
+      "variable_error": 3.3306690738754696e-16
+    },
+    {
+      "m": 9,
+      "product_checks": 262144,
+      "polynomial": 529,
+      "theta": 7,
+      "check_error": 7.37257477290143e-18,
+      "variable_error": 9.992007221626409e-16
+    }
+  ],
+  "source_sha256": {
+    "type_ii.hpp": "28d3b202892dc55fc18fc9438b5bb7b4ca63613c66311d0c7b0161b5e0666d73",
+    "de_engine.cpp": "d69363caf99c031cc9cba4af4e87e9675c831b3f75624cf3f5372e71e3c0452f",
+    "weighted_shape_de.cpp": "fa03bfdc1e6a4e6c7d66c2c89cdb1161abbdd16ba3ef0fbaf16a5bd4e86bd32c",
+    "shape_de.cpp": "b30357b7ce82a71bde0184d6a350b5705ae0d37cb234abff2286da8d152cf276"
+  }
+}
